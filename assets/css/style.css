@@ -1,0 +1,448 @@
+/* ============================================================
+   assets/css/style.css
+   Estilos personalizados do projeto.
+   Importado no header.php após o Bootstrap.
+   Variáveis CSS (--nome) permitem temas centralizados.
+   ============================================================ */
+
+/* ── Variáveis (Design Tokens) ────────────────────────────── */
+:root {
+    /* Paleta pastel */
+    --pink:      #FADADD;
+    --blue:      #CDE7F0;
+    --green:     #DFF5E1;
+    --purple:    #E6D6F5;
+    --beige:     #F5F5DC;
+    --white:     #FFFFFF;
+
+    /* Cores de ação */
+    --pink-dark:   #f0b8be;
+    --blue-dark:   #a8d4e0;
+    --green-dark:  #b8e8bc;
+    --purple-dark: #cdb5f0;
+    --red-pastel:  #FFCDD2;
+    --red-dark:    #ef9a9a;
+
+    /* Texto */
+    --text-main:   #4a4a6a;
+    --text-muted:  #9494b0;
+    --text-light:  #bdbddb;
+
+    /* Superfícies */
+    --bg-page:   #fdf6ff;
+    --bg-card:   #ffffff;
+    --shadow:    0 4px 16px rgba(160, 120, 200, 0.10);
+    --shadow-lg: 0 8px 32px rgba(160, 120, 200, 0.16);
+
+    /* Bordas */
+    --radius:    14px;
+    --radius-sm: 8px;
+
+    /* Tipografia */
+    --font-body:  'Nunito', sans-serif;
+    --font-brand: 'Pacifico', cursive;
+}
+
+/* ── Reset / Base ─────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+
+    /* Fundo com padrão de pontinhos sutis */
+    background-image: radial-gradient(circle, #d8b0f0 1px, transparent 1px);
+    background-size: 28px 28px;
+}
+
+/* ── Header ───────────────────────────────────────────────── */
+.app-header {
+    background: linear-gradient(135deg, var(--pink) 0%, var(--purple) 50%, var(--blue) 100%);
+    padding: 1.5rem 0;
+    box-shadow: 0 2px 12px rgba(160, 100, 200, 0.15);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+/* Brand */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.brand-emoji {
+    font-size: 2rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Animação de flutuação do emoji */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-6px); }
+}
+
+.brand-title {
+    font-family: var(--font-brand);
+    font-size: 1.8rem;
+    color: var(--text-main);
+    margin: 0;
+    letter-spacing: 0.5px;
+}
+
+/* Contadores */
+.counters {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.counter {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(8px);
+    border-radius: var(--radius-sm);
+    padding: 0.4rem 0.9rem;
+    text-align: center;
+    min-width: 70px;
+    border: 1px solid rgba(255,255,255,0.8);
+    transition: transform 0.2s;
+}
+
+.counter:hover { transform: translateY(-2px); }
+
+.counter-value {
+    display: block;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1;
+    transition: all 0.3s;
+}
+
+.counter-label {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ── Main ─────────────────────────────────────────────────── */
+.app-main {
+    flex: 1;
+    padding: 2rem 0;
+}
+
+/* ── Cards Pastéis ────────────────────────────────────────── */
+.card-pastel {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(220, 180, 250, 0.2);
+    transition: box-shadow 0.3s;
+}
+
+.card-pastel:hover { box-shadow: var(--shadow-lg); }
+
+.section-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+}
+
+/* ── Inputs Pastéis ───────────────────────────────────────── */
+.pastel-input {
+    border: 2px solid var(--purple-dark);
+    border-radius: var(--radius-sm);
+    padding: 0.6rem 1rem;
+    font-family: var(--font-body);
+    color: var(--text-main);
+    background: var(--white);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    font-size: 0.95rem;
+}
+
+.pastel-input:focus {
+    outline: none;
+    border-color: #b39ddb;
+    box-shadow: 0 0 0 3px rgba(179, 157, 219, 0.25);
+}
+
+.pastel-input::placeholder { color: var(--text-light); }
+
+/* ── Botões ───────────────────────────────────────────────── */
+.btn-pastel-primary {
+    background-color: var(--purple);
+    color: var(--text-main);
+    border: 2px solid var(--purple-dark);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-weight: 700;
+    padding: 0.6rem 1.2rem;
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+.btn-pastel-primary:hover {
+    background-color: var(--purple-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(160, 100, 220, 0.25);
+}
+
+.btn-pastel-primary:active { transform: translateY(0); }
+
+/* ── Filtros ──────────────────────────────────────────────── */
+.filter-group .btn-filter {
+    background: var(--white);
+    border: 2px solid #ddd;
+    color: var(--text-muted);
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 0.5rem 0.75rem;
+    transition: all 0.2s;
+}
+
+.filter-group .btn-filter:hover {
+    background: var(--blue);
+    border-color: var(--blue-dark);
+    color: var(--text-main);
+}
+
+.filter-group .btn-filter.active {
+    background: var(--purple);
+    border-color: var(--purple-dark);
+    color: var(--text-main);
+}
+
+/* ── Task Cards ───────────────────────────────────────────── */
+.task-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.75rem;
+    box-shadow: var(--shadow);
+    border-left: 5px solid var(--purple);
+    transition: all 0.3s ease;
+    animation: slideIn 0.3s ease;
+}
+
+/* Animação de entrada dos cards */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.task-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateX(3px);
+}
+
+/* Card concluído */
+.task-card.task-done {
+    border-left-color: var(--green-dark);
+    background: linear-gradient(135deg, #fff, #f5fff6);
+    opacity: 0.85;
+}
+
+/* Card removendo (animação de saída) */
+.task-card.removing {
+    animation: fadeOut 0.3s ease forwards;
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        transform: translateX(20px) scale(0.95);
+    }
+}
+
+.task-body {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+/* Botão de toggle (checkbox visual) */
+.btn-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.4rem;
+    color: var(--text-light);
+    padding: 0;
+    line-height: 1;
+    transition: all 0.2s;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+}
+
+.btn-toggle:hover { color: var(--green-dark); transform: scale(1.15); }
+.btn-toggle.checked { color: #66bb6a; }
+
+/* Conteúdo da tarefa */
+.task-content { flex: 1; min-width: 0; }
+
+.task-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin: 0 0 0.2rem;
+    word-break: break-word;
+}
+
+.task-title.completed {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.task-description {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin: 0 0 0.3rem;
+    word-break: break-word;
+}
+
+.task-date {
+    font-size: 0.75rem;
+    color: var(--text-light);
+}
+
+/* Botões de ação */
+.task-actions {
+    display: flex;
+    gap: 0.4rem;
+    flex-shrink: 0;
+}
+
+.btn-action {
+    background: none;
+    border: 2px solid transparent;
+    border-radius: var(--radius-sm);
+    padding: 0.35rem 0.5rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    line-height: 1;
+}
+
+.btn-edit {
+    color: #7986cb;
+    border-color: #c5cae9;
+    background: #f3f4ff;
+}
+
+.btn-edit:hover {
+    background: var(--purple);
+    border-color: var(--purple-dark);
+    transform: scale(1.1);
+}
+
+.btn-delete {
+    color: #e57373;
+    border-color: #ffcdd2;
+    background: #fff5f5;
+}
+
+.btn-delete:hover {
+    background: var(--red-pastel);
+    border-color: var(--red-dark);
+    transform: scale(1.1);
+}
+
+/* ── Estado Vazio ─────────────────────────────────────────── */
+.empty-state {
+    text-align: center;
+    padding: 4rem 1rem;
+    color: var(--text-muted);
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.empty-icon { font-size: 4rem; margin-bottom: 1rem; }
+.empty-state p { font-size: 1.1rem; font-weight: 600; margin: 0; }
+.empty-state small { font-size: 0.85rem; }
+
+/* ── Modal ────────────────────────────────────────────────── */
+.pastel-modal {
+    border-radius: var(--radius);
+    border: none;
+    box-shadow: var(--shadow-lg);
+}
+
+.pastel-modal .modal-header {
+    background: linear-gradient(135deg, var(--purple), var(--pink));
+    border-radius: var(--radius) var(--radius) 0 0;
+    border-bottom: none;
+}
+
+/* ── Toast ────────────────────────────────────────────────── */
+#app-toast {
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-weight: 600;
+    min-width: 250px;
+}
+
+#app-toast.toast-success { background-color: var(--green); color: #2e7d32; }
+#app-toast.toast-error   { background-color: var(--red-pastel); color: #c62828; }
+#app-toast.toast-info    { background-color: var(--blue); color: #1565c0; }
+
+/* ── Footer ───────────────────────────────────────────────── */
+.app-footer {
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    padding: 1rem 0;
+    color: var(--text-main);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* ── Responsividade ───────────────────────────────────────── */
+@media (max-width: 768px) {
+    .brand-title    { font-size: 1.4rem; }
+    .counters       { gap: 0.4rem; }
+    .counter        { min-width: 55px; padding: 0.3rem 0.6rem; }
+    .counter-value  { font-size: 1.1rem; }
+    .task-actions   { flex-direction: column; gap: 0.25rem; }
+    .header-inner   { justify-content: center; text-align: center; }
+}
+
+@media (max-width: 576px) {
+    .app-main { padding: 1rem 0; }
+    .card-pastel { padding: 1rem; }
+    .filter-group .btn-filter { font-size: 0.75rem; padding: 0.4rem 0.5rem; }
+}
